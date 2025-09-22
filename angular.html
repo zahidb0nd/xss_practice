@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Angular DOM XSS Practice</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  </head>
+
+  <body ng-app="MyApp" ng-controller="MyCtrl">
+    <p id="test"></p>
+    {{firstName}} {{1+1}} {{$eval.constructor('alert(1)')()}}
+  </body>
+
+  <script>
+    // Defines an AngularJS module named 'MyApp'.
+    var app = angular.module("MyApp", []);
+
+    // Defines a controller named 'MyCtrl' within the 'MyApp' module.
+    // The '$scope' parameter is a special AngularJS object that connects
+    // the model (data) to the view (HTML).
+    app.controller("MyCtrl", function ($scope) {
+      // Binds the string "Zahid" to the 'firstName' property of the '$scope' object.
+      // This makes it available for display in the HTML using {{firstName}}.
+      $scope.firstName = "Zahid";
+    });
+  </script>
+</html>
